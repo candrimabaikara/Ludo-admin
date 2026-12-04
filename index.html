@@ -1,1 +1,803 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>লুডু কোট — মাস্টার অ্যাডমিন প্যানেল</title>
+  <style>
+    :root {
+      --bg-dark: #060913;
+      --panel: #10192c;
+      --panel-2: #0a101e;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-2: #fde047;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #1b2b4e 0%, #060913 75%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 12px;
+    }
+    .master-container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 0.96rem;
+      margin-bottom: 10px;
+      color: var(--gold-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .serial-badge {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      color: var(--gold-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      margin-right: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+    .btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #070b14; }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #ffffff; }
+    .btn-red { background: linear-gradient(135deg, #ef4444, #b91c1c); color: #ffffff; }
+    .btn-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #ffffff; }
+    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #ffffff; }
+    .btn-dark { background: #1e293b; color: #ffffff; border: 1px solid var(--border); }
+    .w-100 { width: 100%; margin-top: 10px; }
+    .list-scroll {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tx-card, .serial-user-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .colorful-ledger-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #311042 75%, #064e3b 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .colorful-banner-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .colorful-banner-grid { grid-template-columns: 1fr; }
+    }
+    .ledger-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(10, 16, 29, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .ledger-main-num { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 4px 0; }
+    .ledger-sub-line { font-size: 0.72rem; color: #cbd5e1; }
+    .pill-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 800; }
+    .pill-genuine { background: rgba(245, 158, 11, 0.2); color: var(--gold-2); }
+    .pill-free { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .serial-action-row { display: flex; gap: 5px; flex-wrap: wrap; }
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #1e293b;
+      flex-shrink: 0;
+    }
+    .robot-edit-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px;
+    }
+    @media (max-width: 640px) {
+      .robot-edit-row { grid-template-columns: 40px 1fr; }
+    }
+    .secret-pass-tag {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px dashed rgba(251, 191, 36, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+    .custom-toast-banner {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 440px;
+      width: calc(100% - 24px);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1.5px solid var(--gold-2);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      z-index: 400;
+      text-align: center;
+    }
+    .custom-toast-banner.show { display: block; }
+    #adminProtectedSections { display: none; }
+    #adminProtectedSections.unlocked { display: block; }
+  </style>
+</head>
+<body>
+  <div id="customToastBanner" class="custom-toast-banner"></div>
 
+  <div class="master-container">
+    <div class="top-header">
+      <strong style="color:var(--gold-2); font-size:1.05rem;">🛡️ লুডু কোট — মাস্টার অ্যাডমিন কন্ট্রোল</strong>
+      <button type="button" class="btn btn-blue" onclick="refreshAllFromFirebase()">🔄 লাইভ সিঙ্ক করুন</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- সিরিয়াল ১ -->
+      <div class="card">
+        <h2><span><span class="serial-badge">১</span>মাস্টার অ্যাডমিন লগইন</span></h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-size:0.8rem;">অবস্থা:</span>
+          <span id="adminSessionStatusBadge" class="pill-tag pill-genuine">লকড</span>
+        </div>
+        <div id="adminLoginFormBox">
+          <input type="password" id="adminAuthPasswordInput" placeholder="অ্যাডমিন পাসওয়ার্ড দিন (প্রথমে 1234)" />
+          <button type="button" class="btn btn-gold w-100" onclick="verifyAdminAccess()">🔓 আনলক করুন</button>
+        </div>
+        <div id="adminUnlockedBox" style="display:none;">
+          <button type="button" class="btn btn-red w-100" onclick="lockAdminSession()">🔒 লক করুন</button>
+        </div>
+      </div>
+
+      <!-- সিরিয়াল ২ -->
+      <div class="card">
+        <h2><span><span class="serial-badge">২</span>পাসওয়ার্ড পরিবর্তন</span></h2>
+        <input type="password" id="currentFirebaseAdminPassInput" placeholder="বর্তমান পাসওয়ার্ড (1234)" />
+        <input type="password" id="newFirebaseAdminPassInput" placeholder="নতুন পাসওয়ার্ড" style="margin-top:6px;" />
+        <input type="password" id="confirmFirebaseAdminPassInput" placeholder="নতুন পাসওয়ার্ড আবার লিখুন" style="margin-top:6px;" />
+        <button type="button" class="btn btn-green w-100" onclick="updateAdminPasswordInFirebase()">💾 পাসওয়ার্ড সেট করুন</button>
+      </div>
+    </div>
+
+    <div id="adminProtectedSections">
+      <!-- সিরিয়াল ৩ -->
+      <div class="colorful-ledger-banner">
+        <div style="font-size:0.88rem; font-weight:900; color:var(--gold-2); margin-bottom:8px;">
+          <span class="serial-badge">৩</span>অ্যাকাউন্ট লেজার ও বোর্ড জমা হিসাব
+        </div>
+        <div class="colorful-banner-grid">
+          <div class="ledger-box">
+            <div style="font-size:0.76rem; color:var(--gold-2);">👤 মোট ইউজার ব্যালেন্স</div>
+            <div class="ledger-main-num" id="bannerHolderTotalCash">৳ 0.00</div>
+            <div class="ledger-sub-line" id="bannerHolderCalcBreakdown">মোট রেজিস্টার্ড সদস্য: 0 জন</div>
+            <div style="display:flex; gap:6px; margin-top:6px;">
+              <input type="number" id="holderLedgerCalcInput" placeholder="অ্যামাউন্ট" />
+              <button type="button" class="btn btn-green" onclick="applyHolderLedgerCalc(1)">+</button>
+              <button type="button" class="btn btn-red" onclick="applyHolderLedgerCalc(-1)">-</button>
+            </div>
+          </div>
+          <div class="ledger-box">
+            <div style="font-size:0.76rem; color:#34d399;">🎲 ২০% বোর্ড জমা ও লাভ</div>
+            <div class="ledger-main-num" id="bannerBoard20Total">৳ 0.00</div>
+            <div class="ledger-sub-line" id="bannerOwnerPnlDetail">কালেক্ট: ৳ 0.00 | আউট: ৳ 0.00</div>
+            <button type="button" class="btn btn-dark w-100" style="padding:6px;" onclick="resetDailyOwnerFund()">🔄 ফান্ড 0.00 করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- সিরিয়াল ৪ -->
+      <div class="card" style="border:1.5px solid rgba(251, 191, 36, 0.55);">
+        <h2>
+          <span><span class="serial-badge">৪</span>২০০ খেলোয়াড় অ্যাকাউন্ট (নাম ও ছবি এডিট)</span>
+          <button type="button" class="btn btn-gold" style="padding:5px 10px; font-size:0.76rem;" onclick="toggleRobotManagerBox()">
+            ২০০ খেলোয়াড় ঘর খুলুন / বন্ধ করুন
+          </button>
+        </h2>
+        <div id="robot1000ManagerBox" style="display:none;">
+          <div style="display:flex; gap:8px; margin-bottom:8px;">
+            <input type="text" id="robotSearchInput" placeholder="নম্বর (১-২০০) বা নাম লিখুন..." oninput="renderRobot200List()" />
+          </div>
+          <div class="list-scroll" id="robot1000ListContainer" style="max-height:360px;"></div>
+        </div>
+      </div>
+
+      <!-- সিরিয়াল ৫ -->
+      <div class="card">
+        <h2><span><span class="serial-badge">৫</span>রেজিস্ট্রেশনকৃত ইউজার অ্যাকাউন্ট (লক • ১ টিক • ২ টিক • ডিলিট)</span></h2>
+        <div class="list-scroll" id="adminSerialUsersList"></div>
+      </div>
+
+      <!-- সিরিয়াল ৬ ও ৭ -->
+      <div class="grid-2">
+        <div class="card">
+          <h2><span><span class="serial-badge">৬</span>পুল লিমিট ও পেমেন্ট নাম্বার সেটিংস</span></h2>
+          <label>পুল সর্বনিম্ন ও সর্বোচ্চ লিমিট</label>
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="adminMinLimitInput" value="10000" />
+            <input type="number" id="adminMaxLimitInput" value="15000" />
+          </div>
+          <label>বিকাশ পেমেন্ট নাম্বার</label>
+          <input type="text" id="adminBkashNumberInput" value="01700000000" />
+          <label>নগদ পেমেন্ট নাম্বার</label>
+          <input type="text" id="adminNagadNumberInput" value="01800000000" />
+          <button type="button" class="btn btn-gold w-100" onclick="saveRobotLimits()">সেটিংস সেভ করুন</button>
+        </div>
+
+        <div class="card">
+          <h2><span><span class="serial-badge">৭</span>ফোন নাম্বার দিয়ে কয়েন যোগ / বিয়োগ</span></h2>
+          <label style="margin-top:0;">ইউজার ফোন নাম্বার দিয়ে খুঁজুন (01XXXXXXXXX)</label>
+          <input type="tel" id="adminTargetPhoneInput" placeholder="ফোন নাম্বার লিখুন" oninput="previewAdminPhoneAccount()" />
+          <div id="adminPhoneMatchedInfo" style="font-size:0.75rem; color:var(--gold-2); margin-top:4px; min-height:18px;"></div>
+          <label>টাকার পরিমাণ</label>
+          <input type="number" id="adminAdjustAmount" value="500" />
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-green" style="flex:1;" onclick="adminAdjustCoinsByPhone(1)">+ যোগ করুন</button>
+            <button type="button" class="btn btn-red" style="flex:1;" onclick="adminAdjustCoinsByPhone(-1)">- বিয়োগ করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- সিরিয়াল ৮ -->
+      <div class="card">
+        <h2><span><span class="serial-badge">৮</span>ডিপোজিট ও উইথড্র রিকোয়েস্ট যাচাই</span></h2>
+        <div class="grid-2">
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:var(--gold-2); margin-bottom:6px;">📥 ডিপোজিট রিকোয়েস্ট</div>
+            <div class="list-scroll" id="adminBuyRequestsList"></div>
+          </div>
+          <div>
+            <div style="font-size:0.84rem; font-weight:800; color:#34d399; margin-bottom:6px;">📤 উইথড্র রিকোয়েস্ট</div>
+            <div class="list-scroll" id="adminSellRequestsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_BASE = "https://hasan-7192b-default-rtdb.firebaseio.com";
+    let toastTimer = null;
+    function showNotice(msg) {
+      const el = document.getElementById("customToastBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+    async function fbGet(path) {
+      const clean = String(path || "").replace(/^\/+|\/+$/g, "");
+      const res = await fetch(`${DB_BASE}/${clean}.json`);
+      if (!res.ok) throw new Error("GET failed");
+      return res.json();
+    }
+    async function fbPut(path, data) {
+      const clean = String(path || "").replace(/^\/+|\/+$/g, "");
+      const res = await fetch(`${DB_BASE}/${clean}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      return res.json();
+    }
+    async function fbDelete(path) {
+      const clean = String(path || "").replace(/^\/+|\/+$/g, "");
+      await fetch(`${DB_BASE}/${clean}.json`, { method: "DELETE" });
+    }
+
+    const Calc = {
+      add(a, b) { return Math.round((Number(a || 0) + Number(b || 0)) * 100) / 100; },
+      sub(a, b) { return Math.round((Number(a || 0) - Number(b || 0)) * 100) / 100; }
+    };
+
+    const REAL_FIRST_NAMES = [
+      "নুসরাত", "সুমাইয়া", "তাসনিম", "মেহজাবিন", "মাহিয়া", "ফাতেমা", "তাবাসসুম", "মীম",
+      "জান্নাত", "শ্রাবণী", "পূর্ণিমা", "অন্তরা", "সাদিয়া", "রাইসা", "তানহা", "ইশরাত",
+      "রাকিব", "সাব্বির", "রায়হান", "তানভীর", "আরিফ", "সাজিদ", "নাঈম", "হাসিব",
+      "শাওন", "ফাহিম", "জাহিদ", "মাহমুদ", "ইমরান", "সুমন", "কামরুল", "পারভেজ"
+    ];
+    const REAL_LAST_NAMES = [
+      "জাহান", "আক্তার", "চৌধুরী", "ইসলাম", "হক", "রহমান", "খাতুন", "আহমেদ",
+      "সুলতানা", "মাহমুদ", "হোসেন", "নূর", "ফারজানা", "মালিক", "রাইদা", "কবির"
+    ];
+    const AVATAR_COLORS = ["#ec4899", "#f43f5e", "#a855f7", "#10b981", "#f59e0b", "#3b82f6", "#06b6d4", "#e11d48"];
+    function makeAvatar(name, bgHex) {
+      const initials = (name || "PL").trim().slice(0, 2);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="80" height="80" rx="40" fill="url(#g)"/><circle cx="40" cy="29" r="13" fill="rgba(255,255,255,0.92)"/><path d="M16 70 C16 52, 64 52, 64 70" fill="rgba(255,255,255,0.92)"/><text x="40" y="74" font-size="10.5" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">${initials}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+    const PLAYER_POOL_200 = Array.from({ length: 200 }, (_, i) => {
+      const idx = i + 1;
+      const fn = REAL_FIRST_NAMES[(idx * 7) % REAL_FIRST_NAMES.length];
+      const ln = REAL_LAST_NAMES[(idx * 11 + Math.floor(idx / 32)) % REAL_LAST_NAMES.length];
+      const bg = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+      const fullName = `${fn} ${ln}`;
+      return {
+        index: idx,
+        id: `PL-${String(idx).padStart(3, "0")}`,
+        name: fullName,
+        avatar: makeAvatar(fullName, bg),
+        walletBalance: 500 + ((idx * 75) % 4500)
+      };
+    });
+
+    const adminState = {
+      unlocked: false,
+      cachedPass: null,
+      users: [],
+      buyRequests: [],
+      sellRequests: [],
+      ledger: {
+        dailyBoard20Total: 0,
+        dailyCashCollect: 0,
+        dailyCashOut: 0,
+        boardOwnerFund: 0
+      },
+      limits: {
+        min: 10000,
+        max: 15000,
+        poolBalance: 12500,
+        bkash: "01700000000",
+        nagad: "01800000000"
+      }
+    };
+
+    async function ensureAdminPass() {
+      const defPass = "1234";
+      try {
+        const snap = await fbGet("settings/admin_password");
+        if (snap && typeof snap.value === "string" && snap.value.trim()) {
+          adminState.cachedPass = snap.value.trim();
+          return adminState.cachedPass;
+        }
+        await fbPut("settings/admin_password", { value: defPass, updatedAt: Date.now() });
+        adminState.cachedPass = defPass;
+        return defPass;
+      } catch (_) {
+        adminState.cachedPass = defPass;
+        return defPass;
+      }
+    }
+
+    function refreshSessionUI() {
+      const badge = document.getElementById("adminSessionStatusBadge");
+      const loginBox = document.getElementById("adminLoginFormBox");
+      const unlockedBox = document.getElementById("adminUnlockedBox");
+      const sections = document.getElementById("adminProtectedSections");
+      if (adminState.unlocked) {
+        badge.textContent = "আনলকড";
+        badge.className = "pill-tag pill-free";
+        loginBox.style.display = "none";
+        unlockedBox.style.display = "block";
+        sections.classList.add("unlocked");
+      } else {
+        badge.textContent = "লকড";
+        badge.className = "pill-tag pill-genuine";
+        loginBox.style.display = "block";
+        unlockedBox.style.display = "none";
+        sections.classList.remove("unlocked");
+      }
+    }
+
+    async function verifyAdminAccess() {
+      const typed = (document.getElementById("adminAuthPasswordInput").value || "").trim();
+      const activePass = await ensureAdminPass();
+      if (typed !== activePass) {
+        showNotice("ভুল অ্যাডমিন পাসওয়ার্ড!");
+        return;
+      }
+      adminState.unlocked = true;
+      document.getElementById("adminAuthPasswordInput").value = "";
+      refreshSessionUI();
+      await refreshAllFromFirebase();
+      showNotice("অ্যাডমিন প্যানেল আনলক হয়েছে।");
+    }
+
+    function lockAdminSession() {
+      adminState.unlocked = false;
+      refreshSessionUI();
+    }
+
+    async function updateAdminPasswordInFirebase() {
+      const cur = document.getElementById("currentFirebaseAdminPassInput").value.trim();
+      const nw = document.getElementById("newFirebaseAdminPassInput").value.trim();
+      const cf = document.getElementById("confirmFirebaseAdminPassInput").value.trim();
+      const activePass = await ensureAdminPass();
+      if (cur !== activePass) { showNotice("বর্তমান পাসওয়ার্ড সঠিক নয়!"); return; }
+      if (nw.length < 4 || nw !== cf) { showNotice("নতুন পাসওয়ার্ড কমপক্ষে ৪ অক্ষর ও উভয় ঘরে মিলতে হবে।"); return; }
+      await fbPut("settings/admin_password", { value: nw, updatedAt: Date.now() });
+      adminState.cachedPass = nw;
+      showNotice("নতুন পাসওয়ার্ড সেট হয়েছে!");
+    }
+
+    async function refreshAllFromFirebase() {
+      try {
+        const [usersObj, txObj, limitsObj, playersObj, ledgerObj] = await Promise.all([
+          fbGet("users"),
+          fbGet("transactions"),
+          fbGet("settings/robot_limits"),
+          fbGet("players_200"),
+          fbGet("settings/ledger")
+        ]);
+
+        adminState.users = usersObj ? Object.values(usersObj).filter(Boolean) : [];
+        const allTx = txObj ? Object.values(txObj).filter(Boolean).sort((a, b) => (b.id || "").localeCompare(a.id || "")) : [];
+        adminState.buyRequests = allTx.filter(t => t.type === "deposit");
+        adminState.sellRequests = allTx.filter(t => t.type === "withdraw");
+
+        if (limitsObj) {
+          adminState.limits = { ...adminState.limits, ...limitsObj };
+          document.getElementById("adminMinLimitInput").value = adminState.limits.min ?? 10000;
+          document.getElementById("adminMaxLimitInput").value = adminState.limits.max ?? 15000;
+          document.getElementById("adminBkashNumberInput").value = adminState.limits.bkash || "01700000000";
+          document.getElementById("adminNagadNumberInput").value = adminState.limits.nagad || "01800000000";
+        }
+        if (ledgerObj) {
+          adminState.ledger = { ...adminState.ledger, ...ledgerObj };
+        }
+        if (playersObj) {
+          Object.keys(playersObj).forEach(id => {
+            const pl = PLAYER_POOL_200.find(p => p.id === id);
+            if (pl && playersObj[id]) {
+              if (playersObj[id].name) pl.name = playersObj[id].name;
+              if (playersObj[id].avatar) pl.avatar = playersObj[id].avatar;
+              if (typeof playersObj[id].walletBalance === "number") pl.walletBalance = playersObj[id].walletBalance;
+            }
+          });
+        }
+        refreshBanner();
+        renderUsersList();
+        renderTxLists();
+        previewAdminPhoneAccount();
+        if (document.getElementById("robot1000ManagerBox").style.display !== "none") {
+          renderRobot200List();
+        }
+      } catch (_) {
+        showNotice("Firebase থেকে ডেটা লোড করতে সমস্যা হয়েছে।");
+      }
+    }
+
+    function refreshBanner() {
+      const totalUserCoins = adminState.users.reduce((s, u) => Calc.add(s, u.coins || 0), 0);
+      document.getElementById("bannerHolderTotalCash").textContent = `৳ ${totalUserCoins.toFixed(2)}`;
+      document.getElementById("bannerHolderCalcBreakdown").textContent = `মোট রেজিস্টার্ড সদস্য: ${adminState.users.length} জন`;
+      document.getElementById("bannerBoard20Total").textContent = `৳ ${Number(adminState.ledger.dailyBoard20Total || 0).toFixed(2)}`;
+      document.getElementById("bannerOwnerPnlDetail").textContent =
+        `কালেক্ট: ৳ ${Number(adminState.ledger.dailyCashCollect || 0).toFixed(2)} | আউট: ৳ ${Number(adminState.ledger.dailyCashOut || 0).toFixed(2)}`;
+    }
+
+    async function saveLedger() {
+      await fbPut("settings/ledger", adminState.ledger);
+      refreshBanner();
+    }
+
+    async function applyHolderLedgerCalc(sign) {
+      const val = parseFloat(document.getElementById("holderLedgerCalcInput").value);
+      if (isNaN(val) || val <= 0) return;
+      adminState.ledger.boardOwnerFund = sign > 0
+        ? Calc.add(adminState.ledger.boardOwnerFund, val)
+        : Math.max(0, Calc.sub(adminState.ledger.boardOwnerFund, val));
+      await saveLedger();
+      document.getElementById("holderLedgerCalcInput").value = "";
+      showNotice(sign > 0 ? `৳${val} ফান্ডে যোগ হয়েছে।` : `৳${val} ফান্ড থেকে বিয়োগ হয়েছে।`);
+    }
+
+    async function resetDailyOwnerFund() {
+      adminState.ledger.boardOwnerFund = 0;
+      adminState.ledger.dailyBoard20Total = 0;
+      await saveLedger();
+      showNotice("বোর্ড ফান্ড 0.00 করা হয়েছে।");
+    }
+
+    function toggleRobotManagerBox() {
+      const box = document.getElementById("robot1000ManagerBox");
+      const show = box.style.display === "none";
+      box.style.display = show ? "block" : "none";
+      if (show) renderRobot200List();
+    }
+
+    function renderRobot200List() {
+      const container = document.getElementById("robot1000ListContainer");
+      const q = (document.getElementById("robotSearchInput")?.value || "").trim().toLowerCase();
+      let filtered = PLAYER_POOL_200;
+      if (q) {
+        filtered = PLAYER_POOL_200.filter(b =>
+          String(b.index) === q || b.id.toLowerCase().includes(q) || b.name.toLowerCase().includes(q)
+        );
+      }
+      container.innerHTML = filtered.slice(0, 50).map(b => `
+        <div class="robot-edit-row">
+          <img id="botImg_${b.id}" src="${b.avatar}" class="avatar-circle" alt="p" />
+          <div>
+            <div style="font-size:0.68rem; color:var(--gold);">#${b.index} / ২০০ • ৳${b.walletBalance}</div>
+            <input type="text" id="botName_${b.id}" value="${b.name}" style="padding:5px 7px; font-size:0.76rem;" />
+          </div>
+          <div>
+            <div style="font-size:0.68rem; color:var(--muted);">নতুন ছবি</div>
+            <input type="file" accept="image/*" style="padding:3px; font-size:0.7rem;" onchange="handleBotPhotoUpload(event, '${b.id}')" />
+          </div>
+          <button type="button" class="btn btn-green" style="padding:6px 10px; font-size:0.75rem;" onclick="saveBotNameEdit('${b.id}')">সেভ</button>
+        </div>
+      `).join("");
+    }
+
+    function handleBotPhotoUpload(event, botId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const pl = PLAYER_POOL_200.find(b => b.id === botId);
+      if (!pl) return;
+      const reader = new FileReader();
+      reader.onload = async e => {
+        pl.avatar = e.target.result;
+        const imgEl = document.getElementById(`botImg_${botId}`);
+        if (imgEl) imgEl.src = pl.avatar;
+        await fbPut(`players_200/${pl.id}`, { name: pl.name, avatar: pl.avatar, walletBalance: pl.walletBalance });
+        showNotice(`#${pl.index} খেলোয়াড়ের ছবি আপডেট হয়েছে।`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function saveBotNameEdit(botId) {
+      const pl = PLAYER_POOL_200.find(b => b.id === botId);
+      const nameInput = document.getElementById(`botName_${botId}`);
+      if (!pl || !nameInput) return;
+      const newName = nameInput.value.trim();
+      if (!newName) return;
+      pl.name = newName;
+      await fbPut(`players_200/${pl.id}`, { name: pl.name, avatar: pl.avatar, walletBalance: pl.walletBalance });
+      showNotice(`#${pl.index} খেলোয়াড়ের নাম সেভ হয়েছে: ${newName}`);
+    }
+
+    function renderUsersList() {
+      const el = document.getElementById("adminSerialUsersList");
+      if (!adminState.users.length) {
+        el.innerHTML = `<div class="tx-card">কোনো রেজিস্টার্ড ইউজার নেই।</div>`;
+        return;
+      }
+      el.innerHTML = adminState.users.map((acc, i) => `
+        <div class="serial-user-card">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <img src="${acc.avatar || makeAvatar(acc.name, '#f59e0b')}" class="avatar-circle" />
+            <div>
+              <strong>#${i + 1} ${acc.name}</strong> (${acc.phone})
+              <span class="secret-pass-tag">পাসওয়ার্ড: ${acc.password}</span><br/>
+              <small style="color:var(--gold-2);">ব্যালেন্স: ৳ ${Number(acc.coins || 0)} | ${acc.locked ? "লকড" : "সক্রিয়"} | টিক: ${acc.tickMode || 0}</small>
+            </div>
+          </div>
+          <div class="serial-action-row">
+            <button type="button" class="btn btn-dark" style="padding:4px 8px; font-size:0.72rem;" onclick="toggleUserLock('${acc.accountNo}')">${acc.locked ? "আনলক" : "লক"}</button>
+            <button type="button" class="btn ${acc.tickMode === 1 ? 'btn-green' : 'btn-blue'}" style="padding:4px 8px; font-size:0.72rem;" onclick="setUserTickMode('${acc.accountNo}', 1)">✓ ১ টিক</button>
+            <button type="button" class="btn ${acc.tickMode === 2 ? 'btn-gold' : 'btn-purple'}" style="padding:4px 8px; font-size:0.72rem;" onclick="setUserTickMode('${acc.accountNo}', 2)">✓✓ ২ টিক</button>
+            <button type="button" class="btn btn-red" style="padding:4px 8px; font-size:0.72rem;" onclick="deleteRegisteredAccount('${acc.accountNo}')">ডিলিট</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function toggleUserLock(accNo) {
+      const acc = adminState.users.find(a => a.accountNo === accNo);
+      if (!acc) return;
+      acc.locked = !acc.locked;
+      await fbPut(`users/${acc.accountNo}`, acc);
+      renderUsersList();
+      showNotice(`${acc.name} অ্যাকাউন্ট ${acc.locked ? "লক" : "আনলক"} করা হয়েছে।`);
+    }
+
+    async function setUserTickMode(accNo, mode) {
+      const acc = adminState.users.find(a => a.accountNo === accNo);
+      if (!acc) return;
+      acc.tickMode = acc.tickMode === mode ? 0 : mode;
+      await fbPut(`users/${acc.accountNo}`, acc);
+      renderUsersList();
+      showNotice(`${acc.name}-এর টিক মোড আপডেট হয়েছে।`);
+    }
+
+    async function deleteRegisteredAccount(accNo) {
+      const acc = adminState.users.find(a => a.accountNo === accNo);
+      if (!acc) return;
+      adminState.users = adminState.users.filter(a => a.accountNo !== accNo);
+      await fbDelete(`users/${accNo}`);
+      renderUsersList();
+      refreshBanner();
+      showNotice("অ্যাকাউন্ট ডিলিট করা হয়েছে।");
+    }
+
+    async function saveRobotLimits() {
+      const minVal = parseFloat(document.getElementById("adminMinLimitInput").value);
+      const maxVal = parseFloat(document.getElementById("adminMaxLimitInput").value);
+      const bk = (document.getElementById("adminBkashNumberInput")?.value || "").trim();
+      const ng = (document.getElementById("adminNagadNumberInput")?.value || "").trim();
+      if (isNaN(minVal) || isNaN(maxVal) || maxVal <= minVal) return;
+      adminState.limits.min = minVal;
+      adminState.limits.max = maxVal;
+      if (bk) adminState.limits.bkash = bk;
+      if (ng) adminState.limits.nagad = ng;
+      await fbPut("settings/robot_limits", adminState.limits);
+      showNotice("সেটিংস সেভ হয়েছে!");
+    }
+
+    function previewAdminPhoneAccount() {
+      const phone = (document.getElementById("adminTargetPhoneInput")?.value || "").trim();
+      const infoEl = document.getElementById("adminPhoneMatchedInfo");
+      if (!infoEl) return;
+      if (!phone) { infoEl.textContent = ""; return; }
+      const acc = adminState.users.find(a => a.phone === phone);
+      infoEl.textContent = acc
+        ? `পাওয়া গেছে: ${acc.name} (${acc.phone}) — বর্তমান ব্যালেন্স: ৳${Number(acc.coins || 0)}`
+        : "এই ফোন নাম্বারের কোনো অ্যাকাউন্ট পাওয়া যায়নি।";
+    }
+
+    async function adminAdjustCoinsByPhone(sign) {
+      const phone = (document.getElementById("adminTargetPhoneInput")?.value || "").trim();
+      const amt = parseFloat(document.getElementById("adminAdjustAmount").value);
+      if (!phone || isNaN(amt) || amt <= 0) { showNotice("সঠিক ফোন নাম্বার ও টাকার পরিমাণ দিন।"); return; }
+      const targetAcc = adminState.users.find(a => a.phone === phone);
+      if (!targetAcc) { showNotice("এই ফোন নাম্বারের কোনো অ্যাকাউন্ট পাওয়া যায়নি!"); return; }
+      targetAcc.coins = sign > 0
+        ? Calc.add(targetAcc.coins || 0, amt)
+        : Math.max(0, Calc.sub(targetAcc.coins || 0, amt));
+      await fbPut(`users/${targetAcc.accountNo}`, targetAcc);
+      renderUsersList();
+      refreshBanner();
+      previewAdminPhoneAccount();
+      showNotice(`${targetAcc.name}-এর ব্যালেন্স আপডেট হয়েছে: ৳${targetAcc.coins}`);
+    }
+
+    async function handleBuyAction(reqId, action) {
+      const req = adminState.buyRequests.find(r => r.id === reqId);
+      if (!req || req.status !== "pending") return;
+      req.status = action;
+      if (action === "approved") {
+        const targetAcc = adminState.users.find(a => a.accountNo === req.accountNo);
+        if (targetAcc) {
+          targetAcc.coins = Calc.add(targetAcc.coins || 0, req.amount);
+          await fbPut(`users/${targetAcc.accountNo}`, targetAcc);
+        }
+        adminState.ledger.dailyCashCollect = Calc.add(adminState.ledger.dailyCashCollect, req.amount);
+        await saveLedger();
+      }
+      await fbPut(`transactions/${req.id}`, req);
+      renderTxLists();
+      renderUsersList();
+      refreshBanner();
+      showNotice(action === "approved" ? "ডিপোজিট অ্যাপ্রুভ করা হয়েছে।" : "ডিপোজিট বাতিল করা হয়েছে।");
+    }
+
+    async function handleSellAction(reqId, action) {
+      const req = adminState.sellRequests.find(r => r.id === reqId);
+      if (!req || req.status !== "pending") return;
+      req.status = action;
+      if (action === "approved") {
+        adminState.ledger.dailyCashOut = Calc.add(adminState.ledger.dailyCashOut, req.amount);
+        await saveLedger();
+      } else {
+        const targetAcc = adminState.users.find(a => a.accountNo === req.accountNoOwner);
+        if (targetAcc) {
+          targetAcc.coins = Calc.add(targetAcc.coins || 0, req.amount);
+          await fbPut(`users/${targetAcc.accountNo}`, targetAcc);
+        }
+      }
+      await fbPut(`transactions/${req.id}`, req);
+      renderTxLists();
+      renderUsersList();
+      refreshBanner();
+      showNotice(action === "approved" ? "উইথড্র অ্যাপ্রুভ করা হয়েছে।" : "উইথড্র বাতিল ও ব্যালেন্স রিটার্ন করা হয়েছে।");
+    }
+
+    function renderTxLists() {
+      document.getElementById("adminBuyRequestsList").innerHTML = adminState.buyRequests.length
+        ? adminState.buyRequests.map(r => `
+          <div class="tx-card">
+            <strong>${r.user} (${r.method}) — ${r.amount}৳</strong><br/>
+            সেন্ডার নাম্বার: <strong>${r.senderPhone || r.userPhone}</strong> | TrxID: <strong>${r.trxId}</strong> | ${r.status}
+            ${r.status === "pending" ? `<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="handleBuyAction('${r.id}','approved')">Approve</button><button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="handleBuyAction('${r.id}','rejected')">Reject</button></div>` : ""}
+          </div>
+        `).join("")
+        : `<div class="tx-card">কোনো ডিপোজিট রিকোয়েস্ট নেই।</div>`;
+
+      document.getElementById("adminSellRequestsList").innerHTML = adminState.sellRequests.length
+        ? adminState.sellRequests.map(r => `
+          <div class="tx-card">
+            <strong>${r.user} (${r.method}) — ${r.amount}৳</strong><br/>
+            নাম্বার: <strong>${r.accountNo}</strong> | ${r.status}
+            ${r.status === "pending" ? `<div style="display:flex;gap:6px;margin-top:6px;"><button type="button" class="btn btn-green" style="padding:4px 8px;font-size:0.74rem;" onclick="handleSellAction('${r.id}','approved')">Approve</button><button type="button" class="btn btn-red" style="padding:4px 8px;font-size:0.74rem;" onclick="handleSellAction('${r.id}','rejected')">Reject</button></div>` : ""}
+          </div>
+        `).join("")
+        : `<div class="tx-card">কোনো উইথড্র রিকোয়েস্ট নেই।</div>`;
+    }
+
+    ensureAdminPass();
+    refreshSessionUI();
+  </script>
+</body>
+</html>
